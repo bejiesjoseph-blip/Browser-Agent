@@ -46,9 +46,6 @@ Safety boundaries:
 
 ## Setup
 
-```powershell
-cd C:\Users\Bejies\Desktop\Agent
-
 # Install Node dependencies
 npm install
 
@@ -101,7 +98,6 @@ $env:AGENT_BROWSER_PATH = "C:\path\to\agent-browser-win32-x64.exe"
 ## Run
 
 ```powershell
-cd C:\Users\Bejies\Desktop\Agent
 npm start
 ```
 
