@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>AI Browser Agent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Conversations">
+      <div class="sidebar-head">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="8.2"></circle>
+              <path d="M3.8 12h16.4M12 3.8c2.2 2.3 3.3 5.1 3.3 8.2s-1.1 5.9-3.3 8.2c-2.2-2.3-3.3-5.1-3.3-8.2S9.8 6.1 12 3.8Z"></path>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">AI Browser Agent</span>
+            <span class="brand-sub">Local · private · free</span>
+          </span>
+        </div>
+
+        <button type="button" class="btn new-chat" id="newChatBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          New chat
+        </button>
+      </div>
+
+      <div class="history-block">
+        <div class="history-label">Recent conversations</div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="status-card" id="statusCard">
+          <span class="status-dot" id="browserDot" aria-hidden="true"></span>
+          <span class="status-copy">
+            <span class="status-title" id="browserStatusText">Browser offline</span>
+            <span class="status-detail" id="browserStatusDetail">No active session</span>
+          </span>
+        </div>
+
+        <button type="button" class="btn ghost close-browser" id="closeBrowserBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M12 3v9"></path>
+            <path d="M6.2 6.2a8 8 0 1 0 11.6 0"></path>
+          </svg>
+          Close browser
+        </button>
+
+        <div class="engine-note">
+          <span class="engine-dot" aria-hidden="true"></span>
+          <span id="engineNote">Qwen 2.5 3B · Ollama</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+
+        <div class="topbar-title">
+          <span class="conversation-title" id="chatTitle">New conversation</span>
+          <span class="model-badge" id="modelBadge">qwen2.5:3b</span>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="browser-pill" id="browserPill" title="Browser status">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span id="browserPillText">Browser offline</span>
+          </span>
+          <button type="button" class="icon-btn" id="clearBtn" aria-label="Clear conversation" title="Clear conversation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M4 7h16M9 7V4.8h6V7M6.5 7l.8 12.2h9.4L17.5 7M10 11v5M14 11v5"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="chat-scroll" id="chatScroll" aria-label="Chat">
+        <div class="chat-inner">
+          <section class="welcome" id="welcome">
+            <div class="welcome-kicker">
+              <span class="kicker-line" aria-hidden="true"></span>
+              Runs entirely on your PC
+            </div>
+            <h1>Ask. Browse. Know.</h1>
+            <p class="welcome-lead">
+              Your local AI can open websites, read pages, click and fill forms, and explain what it found.
+              No cloud account and no paid API.
+            </p>
+
+            <div class="suggestion-grid" id="suggestionGrid">
+              <button type="button" class="suggestion" data-prompt="Open https://example.com and summarize the webpage.">
+                <span class="suggestion-index">01</span>
+                <span class="suggestion-title">Summarize a page</span>
+                <span class="suggestion-text">Open example.com and tell me what it says.</span>
+              </button>
+              <button type="button" class="suggestion" data-prompt="Open https://www.wikipedia.org and tell me what the main search box is for.">
+                <span class="suggestion-index">02</span>
+                <span class="suggestion-title">Inspect a website</span>
+                <span class="suggestion-text">Open Wikipedia and describe the main controls.</span>
+              </button>
+              <button type="button" class="suggestion" data-prompt="What can you do? Explain your browser tools and safety rules.">
+                <span class="suggestion-index">03</span>
+                <span class="suggestion-title">Learn the agent</span>
+                <span class="suggestion-text">What can you do, and what needs my approval?</span>
+              </button>
+              <button type="button" class="suggestion" data-prompt="Open https://example.com and take a screenshot.">
+                <span class="suggestion-index">04</span>
+                <span class="suggestion-title">Capture a page</span>
+                <span class="suggestion-text">Open example.com and show me a screenshot.</span>
+              </button>
+            </div>
+
+            <div class="welcome-foot">
+              <span class="shield-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 3.2 5.5 5.7v5.5c0 4.2 2.8 7.6 6.5 9.6 3.7-2 6.5-5.4 6.5-9.6V5.7L12 3.2Z"></path>
+                  <path d="m9.2 11.7 1.9 1.9 3.8-4"></path>
+                </svg>
+              </span>
+              Risky clicks and Enter presses always wait for your approval.
+            </div>
+          </section>
+
+          <div class="messages" id="messages" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <div class="composer-zone">
+        <div class="composer-inner">
+          <form class="composer" id="composer" autocomplete="off">
+            <label class="sr-only" for="messageInput">Message</label>
+            <textarea
+              id="messageInput"
+              name="message"
+              rows="1"
+              maxlength="4000"
+              placeholder="Ask me to open, read, click, fill, or screenshot a page…"
+              spellcheck="true"
+            ></textarea>
+
+            <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message" title="Send">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"></path>
+              </svg>
+            </button>
+
+            <button type="button" class="stop-btn" id="stopBtn" hidden>
+              <span class="stop-square" aria-hidden="true"></span>
+              Stop
+            </button>
+          </form>
+
+          <div class="composer-meta">
+            <span><kbd>Enter</kbd> to send · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</span>
+            <span class="composer-safety">Browser actions are visible and approval-gated</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

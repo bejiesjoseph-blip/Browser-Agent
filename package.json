@@ -1,0 +1,30 @@
+{
+  "name": "ai-browser-agent",
+  "version": "1.0.0",
+  "description": "Local-first AI browser automation agent (Ollama/OpenRouter + Agent Browser + Node.js)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "ai-agent",
+    "browser-automation",
+    "ollama",
+    "openrouter",
+    "agent-browser",
+    "express",
+    "local-first"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "ipaddr.js": "^1.9.1"
+  }
+}
