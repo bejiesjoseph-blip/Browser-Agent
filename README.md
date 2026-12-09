@@ -152,7 +152,7 @@ See `.env.example` for the full list. Common ones:
 Run the automated tests:
 
 ```powershell
-cd C:\Users\Bejies\Desktop\Agent
+
 npm test
 ```
 
